@@ -4,7 +4,7 @@ import PyPDF2  # For PDF text extraction
 
 mcp = FastMCP("SmartContext")
 
-# Hardcoded path to your leave policy PDF (edit this to your file’s location)
+# Hardcoded path to your leave policy PDF (edit this to your file's location)
 LEAVE_POLICY_PDF = "/Users/apoorv/Desktop/AV/Code/MCP/leave_policy.pdf"
 
 @mcp.tool()
@@ -39,5 +39,9 @@ def fetch_context(query: str) -> str:
     except Exception as e:
         return f"Error reading leave policy PDF: {str(e)}"
 
-if __name__ == "__main__":
+def main():
+    """Main entry point for the MCP server"""
     mcp.run()
+
+if __name__ == "__main__":
+    main()
